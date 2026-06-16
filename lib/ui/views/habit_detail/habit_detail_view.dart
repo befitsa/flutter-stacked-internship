@@ -1,3 +1,4 @@
+import 'package:fitsum/ui/common/ui_helpers.dart';
 import 'package:flutter/material.dart';
 import 'package:stacked/stacked.dart';
 
@@ -14,15 +15,13 @@ class HabitDetailView extends StatelessWidget {
       viewModelBuilder: () => HabitDetailViewModel(),
       onViewModelReady: (vm) => vm.init(habitId),
       builder: (context, vm, child) {
-        final habit = vm.habit;
-
         return Scaffold(
-          appBar: AppBar(title: Text(habit?.title ?? "")),
+          appBar: AppBar(title: Text(vm.habit?.title ?? "")),
           body: Column(
             mainAxisAlignment: MainAxisAlignment.center,
             children: [
-              Text("Completed Days: ${habit?.completedDays ?? 0}"),
-              const SizedBox(height: 20),
+              Text("Completed Days: ${vm.habit?.completedDays ?? 0}"),
+              verticalSpaceMedium,
               ElevatedButton(
                 onPressed: vm.increment,
                 child: const Text("+1 Day"),

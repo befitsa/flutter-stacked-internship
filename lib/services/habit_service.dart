@@ -2,9 +2,9 @@ import '../models/habit.dart';
 
 class HabitService {
   final List<Habit> _habits = [];
-  int _currentId = 0;
-
   List<Habit> getHabits() => _habits;
+  
+  int _currentId = 0;
 
   void addHabit(String title) {
     final habit = Habit(
